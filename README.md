@@ -1,5 +1,7 @@
 # NLP Icon Generator & ML Model API
 
+> **A full-stack FastAPI application combining machine learning inference with natural-language-driven SVG icon generation.**
+
 ## Overview
 The NLP Icon Generator & ML Model API is a comprehensive web application that combines machine learning model deployment with natural language processing for icon generation. The system provides two main functionalities:
 
@@ -36,29 +38,25 @@ This application demonstrates modern full-stack development practices with Pytho
 
 ## Project Structure
 
+```
 ml-deployment/
 ├── app/
-│ ├── init.py
-│ ├── main.py # FastAPI application
-│ ├── models.py # ML model class
-│ ├── icon_models.py # NLP icon processor and SVG generator
-│ ├── schemas.py # Pydantic schemas
-│ ├── static/
-│ │ ├── css/
-│ │ │ ├── style.css
-│ │ │ └── icons.css
-│ │ └── js/
-│ │ ├── main.js
-│ │ └── icons.js
-│ └── templates/
-│ ├── index.html
-│ └── icons.html
-├── Dockerfile # Docker configuration
-├── requirements.txt # Python dependencies
-├── .dockerignore # Docker ignore file
-├── test_api.py # API testing script
-└── README.md # This file
-
+│   ├── __init__.py
+│   ├── main.py            # FastAPI entry point
+│   ├── models.py          # ML model logic
+│   ├── icon_models.py     # NLP + SVG generation
+│   ├── schemas.py         # Pydantic schemas
+│   ├── static/
+│   │   ├── css/
+│   │   └── js/
+│   └── templates/
+│       ├── index.html
+│       └── icons.html
+├── Dockerfile
+├── requirements.txt
+├── test_api.py
+└── README.md
+```
 
 ## System Architecture
 
@@ -137,16 +135,16 @@ sequenceDiagram
     end
 ```
 
-Installation & Setup
-Prerequisites
+## Installation & Setup
+### Prerequisites
 
-    Python 3.8+
+- Python 3.8+
 
-    Node.js (for development tools)
+- Node.js (for development tools)
 
-    Git
+- Git
 
-Step-by-Step Installation
+### Step-by-Step Installation
 ## 1. Clone the Repository
 
 ```bash
@@ -184,43 +182,26 @@ pip install -r requirements.txt
 python -m uvicorn app.main:app --reload
 ```
 
-API Endpoints
-ML Model API
+Access points:
+- Home: `http://localhost:8080`
+- ML Dashboard: `http://localhost:8080/ui`
+- Icon Generator: `http://localhost:8080/icons`
+- API Docs: `http://localhost:8080/docs`
 
-Endpoint	Method	Description	                    Parameters
----------------------------------------------------------------
-/	        GET	    Root endpoint with API info	    None
----------------------------------------------------------------
-/health	    GET	    Health check endpoint	        None
----------------------------------------------------------------
-/predict	POST	Make predictions with ML model	features: List[float]
----------------------------------------------------------------
-/model-info	GET	    Get model information	        None
----------------------------------------------------------------
-/docs	    GET	    Interactive API documentation	None
----------------------------------------------------------------
-/redoc	    GET	    Alternative API documentation	None
----------------------------------------------------------------
-/ui	        GET	    ML Dashboard UI	                None
----------------------------------------------------------------
-/icons	    GET	    Icon Generator UI	            None
+---
 
-NLP Icon API
+### NLP Icon Endpoints
 
-Endpoint	                    Method	Description	                Parameters
-------------------------------------------------------------------------------
-/api/icons/search	            GET	    Search icons using NLP	    query: str, limit: int
-------------------------------------------------------------------------------
-/api/icons/generate	            POST	Generate animated SVG icon	JSON body (IconRequest)
-------------------------------------------------------------------------------
-/api/icons/download/{icon_name}	GET	    Download generated SVG	    size, color, rotation, animation
-------------------------------------------------------------------------------
-/api/icons/list                 GET     List icon categories	    None
-------------------------------------------------------------------------------
-/api/icons/send-email           POST    Send icon via email         JSON body (EmailRequest)
+| Endpoint | Method | Description |
+|--------|--------|-------------|
+| `/api/icons/search` | GET | NLP-based icon search |
+| `/api/icons/generate` | POST | Generate animated SVG |
+| `/api/icons/download/{name}` | GET | Download icon |
+| `/api/icons/send-email` | POST | Email SVG icon |
 
-Request/Response Examples
-ML Prediction
+---
+
+RESTful API:
 
 ```bash
 curl -X POST "http://localhost:8080/predict" \
