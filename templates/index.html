@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ML Model Dashboard</title>
+
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+
+<!-- Chart.js for visualizations -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="/static/css/style.css">
+
+<!-- Font Awesome for additional icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-gradient">
+<div class="container-fluid">
+<a class="navbar-brand" href="/">
+<i class="fas fa-brain me-2"></i>
+ML Model Dashboard
+</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item">
+    <a class="nav-link active" href="#" data-panel="home">
+        <i class="fas fa-home me-1"></i> Home
+    </a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="#" data-panel="predict">
+        <i class="fas fa-robot me-1"></i> Predict
+    </a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="#" data-panel="modelInfo">
+        <i class="fas fa-info-circle me-1"></i> Model Info
+    </a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="/docs" target="_blank">
+<i class="fas fa-code me-1"></i> API Docs
+</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- Main Content -->
+<div class="container-fluid mt-4">
+<div class="row">
+<!-- Sidebar -->
+<div class="col-lg-3 col-md-4">
+<div class="card sidebar-card mb-4">
+<div class="card-body">
+<h5 class="card-title">
+<i class="fas fa-chart-line me-2"></i>Quick Stats
+</h5>
+<div class="health-status mb-3">
+<h6>API Status:</h6>
+<span id="healthStatus" class="badge bg-success">Loading...</span>
+</div>
+<div class="model-status">
+<h6>Model Status:</h6>
+<span id="modelStatus" class="badge bg-warning">Loading...</span>
+</div>
+</div>
+</div>
+
+<div class="card sidebar-card">
+<div class="card-body">
+<h5 class="card-title">
+<i class="fas fa-cogs me-2"></i>Features
+</h5>
+<form id="predictionForm">
+<div class="mb-3">
+<label for="feature1" class="form-label">Feature 1</label>
+<input type="number" 
+class="form-control" 
+id="feature1" 
+step="0.01"
+value="3.0"
+required>
+<div class="form-text">First numerical feature</div>
+</div>
+<div class="mb-3">
+<label for="feature2" class="form-label">Feature 2</label>
+<input type="number" 
+class="form-control" 
+id="feature2" 
+step="0.01"
+value="4.0"
+required>
+<div class="form-text">Second numerical feature</div>
+</div>
+<button type="button" 
+class="btn btn-primary w-100" 
+onclick="makePrediction()">
+<i class="fas fa-play-circle me-2"></i>Make Prediction
+</button>
+</form>
+</div>
+</div>
+</div>
+
+<!-- Main Content Area -->
+<div class="col-lg-9 col-md-8">
+<!-- Home Panel -->
+<div id="homePanel" class="content-panel">
+<div class="card">
+<div class="card-header bg-primary text-white">
+<h4 class="mb-0">
+<i class="fas fa-home me-2"></i>Welcome to ML Model Dashboard
+</h4>
+</div>
+<div class="card-body">
+<div class="row">
+<div class="col-md-6">
+<div class="info-card">
+<i class="fas fa-bolt fa-3x text-primary mb-3"></i>
+<h5>Real-time Predictions</h5>
+<p>Make predictions using our trained ML model with instant results and visualizations.</p>
+</div>
+</div>
+<div class="col-md-6">
+<div class="info-card">
+<i class="fas fa-chart-bar fa-3x text-success mb-3"></i>
+<h5>Interactive Charts</h5>
+<p>Visualize prediction probabilities and model performance with interactive charts.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Prediction Panel -->
+<div id="predictPanel" class="content-panel" style="display: none;">
+<div class="card">
+<div class="card-header bg-success text-white">
+<h4 class="mb-0">
+<i class="fas fa-robot me-2"></i>Prediction Results
+</h4>
+</div>
+<div class="card-body">
+<div class="row">
+<div class="col-md-6">
+<div class="result-card">
+<h5>Prediction Details</h5>
+<div id="predictionResult" class="result-placeholder">
+<p class="text-muted">Make a prediction to see results here...</p>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="chart-container">
+<h5>Probability Distribution</h5>
+<canvas id="probabilityChart"></canvas>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Model Info Panel -->
+<div id="modelInfoPanel" class="content-panel" style="display: none;">
+<div class="card">
+<div class="card-header bg-info text-white">
+<h4 class="mb-0">
+<i class="fas fa-info-circle me-2"></i>Model Information
+</h4>
+</div>
+<div class="card-body">
+<div id="modelInfo" class="model-info-placeholder">
+<p class="text-muted">Loading model information...</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Footer -->
+<footer class="footer mt-5 py-3 bg-light">
+<div class="container text-center">
+<span class="text-muted">ML Model API Dashboard &copy; 2026 | FastAPI + Bootstrap</span>
+</div>
+</footer>
+
+<!-- Bootstrap Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JavaScript -->
+<script src="/static/js/main.js"></script>
+</body>
+</html>
